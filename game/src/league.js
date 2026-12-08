@@ -12,19 +12,19 @@ export function createLeague(seed) {
   return { seed, rounds, table, playedRounds: 0 };
 }
 
-// Round robin for 5 teams: all 10 pairs dealt greedily into 5 rounds of
-// 2 matches + 1 bye, so every pair meets exactly once and no team plays twice
-// in a round.
+// Round robin for 5 teams: circle method with a dummy 6th slot — whoever is
+// paired with the dummy sits out (the bye). Every pair meets exactly once.
 export function buildRounds() {
-  const pairs = [];
-  for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) pairs.push([a, b]);
-  const rounds = Array.from({ length: 5 }, () => ({ matches: [], bye: -1 }));
-  for (const [a, b] of pairs) {
-    const round = rounds.find((r) => !r.matches.flat().includes(a) && !r.matches.flat().includes(b));
-    round.matches.push([a, b]);
-  }
-  for (const r of rounds) {
-    r.bye = [0, 1, 2, 3, 4].find((t) => !r.matches.flat().includes(t));
+  const ring = [1, 2, 3, 4, 5]; // 5 is the dummy (bye)
+  const rounds = [];
+  for (let r = 0; r < 5; r++) {
+    const raw = [[0, ring[0]], [ring[1], ring[4]], [ring[2], ring[3]]];
+    const matches = raw.filter(([a, b]) => a !== 5 && b !== 5);
+    const bye = raw.flat().find((t) => t === 5) !== undefined
+      ? raw.find(([a, b]) => a === 5 || b === 5).find((t) => t !== 5)
+      : -1;
+    rounds.push({ matches, bye });
+    ring.unshift(ring.pop());
   }
   return rounds;
 }

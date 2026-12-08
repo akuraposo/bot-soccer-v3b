@@ -70,6 +70,8 @@ export function drawLeague(ctx, career, fixture) {
   ctx.fillStyle = '#0e2418';
   ctx.fillRect(0, 0, W, H);
   drawCrowd(ctx, 0, 0);
+  ctx.fillStyle = 'rgba(14,36,24,0.85)';
+  ctx.fillRect(0, 34, W, 78); // clear band so the crowd never crosses the title
   title(ctx, 'KLASEMEN LIGA CAKRAWALA', 76, 44, PALETTE.gold);
   panel(ctx, 40, 110, 1200, 300);
   drawTableRows(ctx, career.league, 148, 48, 'NUS');
@@ -137,7 +139,7 @@ export function drawFulltime(ctx, career, match) {
   ctx.font = `bold 22px ${FONT}`;
   const gain = outcome === 'win' ? '+3 poin skill' : outcome === 'draw' ? '+1 poin skill' : 'tanpa poin skill';
   ctx.fillText(`Hasil: ${gain}  ·  Moral tim sekarang ${career.morale}`, W / 2, 320);
-  panel(ctx, 240, 356, 800, 216);
+  panel(ctx, 40, 356, 1200, 216);
   drawTableRows(ctx, career.league, 384, 34, 'NUS');
   ctx.fillStyle = '#ffffff';
   ctx.font = `900 24px ${FONT_DISPLAY}`;

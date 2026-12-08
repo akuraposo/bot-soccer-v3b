@@ -29,8 +29,8 @@ function driveCarrier(m, p, dt) {
   const pressured = m.players.some((q) => q.team !== p.team &&
     dist(q.x, q.y, p.x, p.y) < 46);
   // Shoot when close; pass when pressed; otherwise carry it forward.
-  if (dGoal < TUNE.shotRange && m.rng() < 0.028) { tryShoot(m, m.players.indexOf(p)); return; }
-  if (pressured && m.rng() < 0.06) { tryPass(m, m.players.indexOf(p)); return; }
+  if (dGoal < TUNE.shotRange && m.rng() < 0.06) { tryShoot(m, m.players.indexOf(p)); return; }
+  if (pressured && m.rng() < 0.04) { tryPass(m, m.players.indexOf(p)); return; }
   // Dribble toward goal, drifting to the open side of the pitch.
   const lane = p.y < PITCH.y + PITCH.h / 2 ? 0.72 : 0.28;
   const tx = gx + (p.team === 0 ? -70 : 70);

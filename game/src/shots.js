@@ -45,6 +45,7 @@ function stagedMatch(seed, career, score, clock, banner) {
   const gk = m.players[5];
   gk.x = PITCH.x + PITCH.w - 30; gk.y = PITCH.y + PITCH.h * 0.46;
   m.crowd = banner ? 1 : 0.45;
+  m.controlled = 4; // the ring sits on the ball-carrier, #9, in the shot
   return m;
 }
 

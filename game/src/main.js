@@ -87,8 +87,12 @@ function frame(now) {
   if (autoplay) {
     if (screen === 'title' && t > 0.6) screen = 'league';
     else if (screen === 'league' && t > 1.2) startMatch();
-    else if (screen === 'fulltime' && t > 1.5) screen = career.finished ? 'champions' : 'league';
+    else if (screen === 'fulltime' && t > 1.5 && !params.get('holdFulltime')) screen = career.finished ? 'champions' : 'league';
   }
+  // Clear the whole canvas every frame: screens paint different regions,
+  // and anything unpainted must not keep the previous screen's pixels.
+  ctx.fillStyle = '#0a1a10';
+  ctx.fillRect(0, 0, W, H);
   if (screen === 'title') titleT = t;
   for (let s = 0; s < speed; s++) step(STEP, s === 0 ? actions : 0);
   if (screen === 'title') drawTitle(ctx, titleT);

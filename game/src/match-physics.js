@@ -207,7 +207,7 @@ export function tryTackle(m, defIdx) {
   if (c.team === d.team) return false;
   if (dist(d.x, d.y, c.x, c.y) > TUNE.tackleRadius + 6) return false;
   d.tackleCd = TUNE.tackleCooldown;
-  if (m.rng() < 0.55) {
+  if (m.rng() < 0.45) {
     m.carrier = defIdx;
     m.possession = d.team;
     return true;
